@@ -14,7 +14,7 @@ mini_llm —— PyTorch / GPU 字级语言模型（BF16+FP8+NVFP4+FP16）
      + Huginn 前导-循环核心-收尾深度 + QK-Norm + Gated Attention + Soft-Cap + Z-Loss + MTP
   3. llama：经典 RoPE + RMSNorm + SwiGLU 结构
 
-针对 40 系（Ada Lovelace sm_89）打造的混合精度与显存加速体系（训练推荐 BF16/FP16，推理与大矩阵可选 FP8+NVFP4）：
+针对 40 系显卡（Ada Lovelace ）打造的混合精度与显存加速体系（训练推荐 BF16/FP16，推理与大矩阵可选 FP8+NVFP4）：
   - 高速训练（--dtype auto / bf16 / fp16）：40 系原生硬件 BF16/FP16 Tensor Core（小矩阵如 384 维最稳最快，bf16 无需 GradScaler）
   - 敏感度感知混合精度（--dtype fp8_fp4）：Attention / 线性投影走 40 系原生硬件 FP8（_scaled_mm Tensor Core），
     大块 FFN 与 MoE 专家走 NVFP4（E2M1 + 组16 两级缩放 + Hadamard-16 正交平滑）QAT 协同训练
@@ -26,7 +26,7 @@ mini_llm —— PyTorch / GPU 字级语言模型（BF16+FP8+NVFP4+FP16）
     + --selfplay（无 Critic 单卡 GRPO 规则验真自博弈微调，KL 防遗忘，不用 LoRA）
   - 对话学习（--chat / --sleep，纯主干微调无 LoRA）：真多轮上下文（支持 DeltaNet 跨窗压缩）+ 在线扩词表 + /keep /teach /correct /dream /sleep
 
-★ 默认全开（本文件把所有可选功能默认打开，不传开关就是 2026 旗舰全量配置）：
+★ 默认全开（本文件把所有可选功能默认打开，不传开关就是 全量配置）：
   架构：QK-Norm + Qwen3 门控注意力 + Gemma-3 Peri-Norm + Value Residual
         + Local-Global 滑窗（window_size=128 / global_every=8）
         + MiniMoE：默认关（同尺寸下 val loss 劣于稠密且更慢；需要时用 --n_experts 8 开启）
